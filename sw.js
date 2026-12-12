@@ -1,4 +1,4 @@
-const C='beat-maker-pro-v4';
+const C='beat-maker-pro-v7';
 const F=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','bank-upright.json','bank-upright.bin','bank-bright.json','bank-bright.bin'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.allSettled(F.map(u=>c.add(u)))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
